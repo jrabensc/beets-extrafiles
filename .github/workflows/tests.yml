@@ -28,7 +28,7 @@ jobs:
         run: uv sync
 
       - name: Run Tests
-        run: v run python -m unittest -v
+        run: uv run python -m unittest -v
 
       - name: Run ruff
         run: uv run ruff check

@@ -69,6 +69,8 @@ class ExtraFilesPlugin(beets.plugins.BeetsPlugin):
     def __init__(self, *args, **kwargs):
         """Initialize a new plugin instance."""
         super(ExtraFilesPlugin, self).__init__(*args, **kwargs)
+        self.name = "extrafiles"
+        self.config = beets.plugins.beets.config[self.name]
         self.config.add(
             {
                 "patterns": {},

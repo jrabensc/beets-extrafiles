@@ -10,7 +10,7 @@ import unittest.mock
 import beets
 import confuse
 
-import beetsplug.extrafiles
+import beetsplug.beets_extrafiles.extrafiles
 
 RSRC = os.path.join(os.path.dirname(__file__), "rsrc")
 
@@ -89,10 +89,12 @@ class BaseTestCase(unittest.TestCase):
         )
 
         with unittest.mock.patch(
-            "beetsplug.extrafiles.beets.plugins.beets.config",
+            "beetsplug.beets_extrafiles.extrafiles.beets.plugins.beets.config",
             config,
         ):
-            self.plugin = beetsplug.extrafiles.ExtraFilesPlugin("extrafiles")
+            self.plugin = beetsplug.beets_extrafiles.extrafiles.ExtraFilesPlugin(
+                "extrafiles"
+            )
 
     def tearDown(self):
         """Remove the example files."""
@@ -357,10 +359,12 @@ class MultiAlbumTestCase(unittest.TestCase):
         )
 
         with unittest.mock.patch(
-            "beetsplug.extrafiles.beets.plugins.beets.config",
+            "beetsplug.beets_extrafiles.extrafiles.beets.plugins.beets.config",
             config,
         ):
-            self.plugin = beetsplug.extrafiles.ExtraFilesPlugin("extrafiles")
+            self.plugin = beetsplug.beets_extrafiles.extrafiles.ExtraFilesPlugin(
+                "extrafiles"
+            )
 
     def tearDown(self):
         """Remove the example files."""
